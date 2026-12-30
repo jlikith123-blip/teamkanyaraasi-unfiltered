@@ -279,6 +279,7 @@ function showReveal(index) {
 
 
 function showAnnualDay() {
+  const app = document.querySelector('#app');
   const photos = Array.from({ length: 27 }, (_, i) =>
     `/images/annual-day/annual-${String(i + 1).padStart(2, '0')}.jpeg`
   );
@@ -462,6 +463,11 @@ document.addEventListener('keydown', function (e) {
     if (button && !button.disabled) {
       e.preventDefault();
       button.click();
+            return;
+    }
+  }
+});
+      
 
 // ======================================
 // GLOBAL WEBSITE EXPERIENCE
@@ -549,30 +555,49 @@ document.addEventListener('keydown', (e) => {
 });
 
 
-// GOLDEN CURSOR SPARKLES
+
+// ======================================
+// GOLDEN MAGIC CURSOR + TOUCH SPARKLES
+// ======================================
+
 let lastSparkle = 0;
 
-document.addEventListener('mousemove', (e) => {
-  if (Date.now() - lastSparkle < 65) return;
+function createMagicSparkle(x, y) {
+  if (Date.now() - lastSparkle < 45) return;
 
   lastSparkle = Date.now();
 
   const sparkle = document.createElement('span');
   sparkle.className = 'gold-cursor-sparkle';
 
-  sparkle.style.left = e.clientX + 'px';
-  sparkle.style.top = e.clientY + 'px';
+  sparkle.style.left = x + 'px';
+  sparkle.style.top = y + 'px';
 
   document.body.appendChild(sparkle);
 
   setTimeout(() => sparkle.remove(), 750);
+}
+
+// Desktop mouse movement
+document.addEventListener('mousemove', (e) => {
+  createMagicSparkle(e.clientX, e.clientY);
 });
 
-      return;
-    }
-  }
+// Mobile touch movement
+document.addEventListener('touchmove', (e) => {
+  const touch = e.touches[0];
+  if (!touch) return;
 
-});
+  createMagicSparkle(touch.clientX, touch.clientY);
+}, { passive: true });
+
+// Mobile touch start
+document.addEventListener('touchstart', (e) => {
+  const touch = e.touches[0];
+  if (!touch) return;
+
+  createMagicSparkle(touch.clientX, touch.clientY);
+}, { passive: true });
 
 
 
