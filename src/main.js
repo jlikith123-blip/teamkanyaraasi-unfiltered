@@ -1,0 +1,578 @@
+
+import './style.css'
+
+document.querySelector('#app').innerHTML = `
+  <main class="welcome">
+
+    <div class="gold-orb"></div>
+    <div class="stars" id="stars"></div>
+
+    <nav class="top-nav">
+      <div class="brand">TK<span>✦</span></div>
+      <div class="nav-label">A SPECIAL EDITION · 2027</div>
+    </nav>
+
+    <section class="hero">
+
+      <div class="eyebrow">
+        <span></span>
+        THE YEAR WE WILL NEVER FORGET
+        <span></span>
+      </div>
+
+      <h1>
+        <span class="team-name">@Teamkanyaraasi</span>
+<span class="team-second">.Unfiltered</span>
+      </h1>
+
+      <div class="gold-line"></div>
+
+      <p class="subtitle">
+        Different personalities. Countless memories.
+        <br>
+        One unforgettable journey.
+      </p>
+
+      <div class="year">20<span>27</span></div>
+
+      <button class="enter-btn" id="enter-btn">
+        <span>ENTER OUR WORLD</span>
+        <span class="arrow">↗</span>
+      </button>
+
+      <p class="bottom-note">
+        CREATED WITH MEMORIES · MADE FOR FRIENDS
+      </p>
+
+    </section>
+
+    <div class="corner corner-left">✦</div>
+    <div class="corner corner-right">✦</div>
+
+  </main>
+`
+
+// GOLD PARTICLES
+const stars = document.querySelector('#stars')
+
+for (let i = 0; i < 45; i++) {
+  const star = document.createElement('span')
+  star.className = 'particle'
+
+  star.style.left = Math.random() * 100 + '%'
+  star.style.top = Math.random() * 100 + '%'
+  star.style.animationDelay = Math.random() * 5 + 's'
+  star.style.animationDuration = (3 + Math.random() * 5) + 's'
+
+  stars.appendChild(star)
+}
+
+// ENTER BUTTON
+
+document.querySelector('#enter-btn').addEventListener('click', () => {
+
+  const app = document.querySelector('#app')
+
+  app.innerHTML = `
+    <main class="story-screen">
+      <div class="story-glow"></div>
+
+      <div class="story-content">
+        <p class="story-small">@Teamkanyaraasi.Unfiltered</p>
+
+        <h1 id="story-text">
+          Every group has a story...
+        </h1>
+
+        <div class="story-line"></div>
+
+        <button id="story-next" class="enter-btn">
+          CONTINUE <span class="arrow">↗</span>
+        </button>
+      </div>
+    </main>
+  `
+
+  const messages = [
+    'Every group has a story...',
+    'Ours is a little different.',
+    'Filled with chaos, laughter and unforgettable memories.',
+    'And these are the people behind it.'
+  ]
+
+  let current = 0
+
+  document.querySelector('#story-next').addEventListener('click', () => {
+
+    current++
+
+    if (current < messages.length) {
+      document.querySelector('#story-text').textContent = messages[current]
+    } else {
+  showReveal(0)
+}
+
+  })
+
+})
+
+// ======================================
+// TEAM KANYARAASI - FRIENDS DATA
+// ======================================
+
+const friends = [
+  {
+    name: "Guruuu",
+    title: "THE MOOD CHANGER",
+    photo: "/images/friends/person-01.jpeg",
+    description: "Some days, life seems to have its own plans for this guy, but somehow he always finds a way to make the day enjoyable. A person with different moods, unexpected moments and a personality that keeps the group interesting. Whether he's having one of his quieter days or bringing the fun back into the classroom, there's never a dull moment around him. One thing is certain: his presence adds its own flavour to the gang."
+  },
+  {
+    name: "Maniii",
+    title: "THE MISCHIEF MASTER",
+    photo: "/images/friends/person-02.jpeg",
+    description: "A genuinely good person with a mischievous side that makes things interesting. Always capable of turning an ordinary situation into something unexpected, this guy brings his own kind of entertainment to the group. Behind all those little mischievous moments is someone who makes the classroom experience more memorable. Never underestimate the next thing he might come up with!"
+  },
+  {
+    name: "Rishikk",
+    title: "THE CLASSROOM ENTERTAINER",
+    photo: "/images/friends/person-03.jpeg",
+    description: "The person who somehow becomes the centre of classroom jokes and teasing, yet never misses an opportunity to make fun of everything around him. He knows how to turn even the simplest situation into a comedy scene. His reactions, his sense of humour and the countless funny moments make him one of the unforgettable characters of the batch."
+  },
+  {
+    name: "Reviii",
+    title: "THE FUN MACHINE",
+    photo: "/images/friends/person-04.jpeg",
+    description: "When it comes to fun, enjoyment and making memories, this person definitely knows how to bring the energy. Always carrying a lively presence, he makes ordinary classroom moments feel a little more special. Whether it's random conversations, unexpected comedy or just enjoying time with the gang, he knows how to make every moment count."
+  },
+  {
+    name: "Rishikkkk",
+    title: "THE TROUBLEMAKER",
+    photo: "/images/friends/person-05.jpeg",
+    description: "If there's someone who enjoys teasing others, creating funny situations and keeping the classroom entertained, this guy definitely deserves a mention. He has a talent for finding opportunities to pull someone's leg and turn simple interactions into hilarious moments. Always ready with another mischievous move, he makes sure the classroom never runs out of entertainment."
+  },
+  {
+    name: "Ganaaa",
+    title: "THE NEW ENTRY WITH BIG MEMORIES",
+    photo: "/images/friends/person-06.jpeg",
+    description: "A relatively new addition to the class, but someone who managed to become part of the memories surprisingly quickly. Sometimes it doesn't take years to become an important part of a group; a few months filled with the right people and the right moments are enough. Despite joining later, he has already earned his place in the story of this batch. And the best memories might still be ahead!"
+  },
+  {
+    name: "Neeruu",
+    title: "THE SILENT COMEDIAN",
+    photo: "/images/friends/person-07.jpeg",
+    description: "Not necessarily the loudest person in the room, but definitely someone who knows how to make things funny. Usually speaks less, observes more and then unexpectedly comes up with something that makes everyone laugh. His quiet nature combined with his sense of humour gives him a personality of his own. Sometimes the funniest people don't need to talk much!"
+  },
+  {
+    name: "Likithhh",
+    title: "THE BUSINESS-MINDED RARE VISITOR",
+    photo: "/images/friends/person-08.jpeg",
+    description: "A person whose college appearances might sometimes feel like special guest appearances! With businesses to manage and plenty of things happening outside the classroom, college attendance isn't always his strongest speciality. But whenever he makes an appearance, he knows how to enjoy the moment, connect with the gang and create some entertaining memories. A different schedule, a different lifestyle, but definitely part of the batch story!"
+  },
+  {
+    name: "Nikhill",
+    title: "THE SPECIAL APPEARANCE",
+    photo: "/images/friends/person-09.jpeg",
+    description: "Another member whose college appearances sometimes feel like limited-edition events! His presence might not always be guaranteed, but that makes the moments when he does show up even more memorable. Every batch has those people whose attendance becomes a topic of discussion, and this guy has certainly earned his place in that category. An unforgettable character in our classroom collection!"
+  },
+  {
+    name: "Likithhh",
+    title: "THE MYSTERY CHARACTER",
+    photo: "/images/friends/person-10.jpg",
+    description: "Well some people are simply part of the story!"
+  }
+]
+
+// ======================================
+// CINEMATIC FRIEND REVEAL
+// ======================================
+
+function showReveal(index) {
+
+  const app = document.querySelector('#app')
+  const friend = friends[index]
+
+  app.innerHTML = `
+    <main class="reveal-screen">
+
+      <div class="reveal-glow"></div>
+
+      <div class="reveal-container">
+
+        <p class="reveal-brand">
+          @Teamkanyaraasi.Unfiltered
+        </p>
+
+        <p class="person-number">
+          PERSON <span>${String(index + 1).padStart(2, '0')}</span>
+          / ${String(friends.length).padStart(2, '0')}
+        </p>
+
+        <h1 class="person-name">
+          ${friend.name}
+        </h1>
+
+        <p class="person-title">
+          ${friend.title}
+        </p>
+
+        <div class="photo-frame">
+          <img
+            src="${friend.photo}"
+            alt="Portrait of ${friend.name}"
+            class="person-photo"
+          >
+        </div>
+
+        <div class="description-box">
+          <p>${friend.description}</p>
+        </div>
+
+        <div class="reveal-progress">
+          <span>${String(index + 1).padStart(2, '0')}</span>
+          <div class="progress-track">
+            <div class="progress-fill"
+              style="width:${((index + 1) / friends.length) * 100}%">
+            </div>
+          </div>
+          <span>${String(friends.length).padStart(2, '0')}</span>
+        </div>
+
+        <div class="reveal-navigation">
+
+          <button id="previous-person"
+            class="nav-btn"
+            ${index === 0 ? 'disabled' : ''}>
+            ← PREVIOUS
+          </button>
+
+          <button id="next-person" class="nav-btn next-btn">
+            ${index === friends.length - 1
+              ? 'FINISH ✦'
+              : 'NEXT PERSON ↗'}
+          </button>
+
+        </div>
+
+      </div>
+    </main>
+  `
+
+  document.querySelector('#previous-person')
+    .addEventListener('click', () => {
+      if (index > 0) showReveal(index - 1)
+    })
+
+  document.querySelector('#next-person')
+    .addEventListener('click', () => {
+      if (index < friends.length - 1) {
+        showReveal(index + 1)
+      } else {
+        showAnnualDay();
+      }
+    })
+}
+
+// ======================================
+// FINAL SCREEN - NO GROUP PHOTO NEEDED
+// ======================================
+
+
+function showAnnualDay() {
+  const photos = Array.from({ length: 27 }, (_, i) =>
+    `/images/annual-day/annual-${String(i + 1).padStart(2, '0')}.jpeg`
+  );
+
+  // Randomize photo order
+  photos.sort(() => Math.random() - 0.5);
+
+  app.innerHTML = `
+    <section class="annual-screen">
+
+      <div class="annual-heading">
+        <span class="annual-overline">A COLLECTION OF MOMENTS</span>
+        <h1>Little Moments,<br>
+          <span>Infinite Memories.</span>
+        </h1>
+        <p>Some days become memories we'll never forget. ❤️</p>
+      </div>
+
+      <div class="annual-collage">
+        ${photos.map((photo, i) => `
+          <div class="annual-photo photo-${i % 7}">
+            <img src="${photo}" alt="Annual Day memory ${i + 1}"
+              loading="${i < 8 ? 'eager' : 'lazy'}">
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="annual-bottom">
+
+  <div class="memory-counter">
+    <strong id="memory-count">0</strong>
+    <span>FRIENDS · INFINITE MEMORIES ♾️</span>
+  </div>
+
+  <p>Every picture holds a story.</p>
+        <button id="annual-continue">
+          ONE LAST THING ✦
+        </button>
+      </div>
+
+    </section>
+  `;
+// Animated memory counter
+let count = 0;
+
+const counter = document.getElementById('memory-count');
+
+const counterTimer = setInterval(() => {
+  count++;
+  counter.textContent = count;
+
+  if (count >= friends.length) {
+    clearInterval(counterTimer);
+  }
+}, 120);
+  function continueToFinale() {
+  showFinale();
+}
+
+// Mouse click
+document.getElementById('annual-continue')
+  .addEventListener('click', continueToFinale);
+
+
+};
+
+
+function showFinale() {
+  app.innerHTML = `
+    <section class="farewell-screen">
+
+      <div class="farewell-particles">
+        ${Array.from({ length: 35 }, (_, i) => `
+          <span style="
+            left:${(i * 37) % 100}%;
+            top:${(i * 19) % 100}%;
+            animation-delay:-${i * 0.7}s;
+          "></span>
+        `).join('')}
+      </div>
+
+      <div class="farewell-glow"></div>
+
+      <div class="farewell-content">
+
+        <p class="farewell-eyebrow">A LITTLE MESSAGE FROM THE HEART</p>
+
+        <div class="farewell-star">✦</div>
+
+        <h1 class="farewell-heading">
+          THANK YOU
+          <span>FOR EVERYTHING.</span>
+        </h1>
+
+        <div class="farewell-line"></div>
+
+        <p class="farewell-message">
+          As this year comes to an end, there's something
+          we never want to forget.
+        </p>
+
+        <p class="farewell-message">
+          The random laughs, the endless teasing, the
+          classroom madness, the little arguments,
+          the unforgettable moments and all those
+          memories that made ordinary days special.
+        </p>
+
+        <p class="farewell-message">
+          We may not get another year like this.
+          Life will take us in different directions,
+          new chapters will begin, and things may never
+          be quite the same again.
+        </p>
+
+        <h2 class="farewell-highlight">
+          BUT THIS CHAPTER<br>
+          WILL ALWAYS BE OURS.
+        </h2>
+
+        <p class="farewell-last">
+          Thank you for being a part of this beautiful
+          journey. Every single one of you made this
+          year worth remembering.
+        </p>
+
+        <div class="farewell-signature">
+          <span>WITH LOVE,</span>
+          <strong>@Teamkanyaraasi.Unfiltered</strong>
+        </div>
+
+        <div class="farewell-year">2026 — FOREVER IN OUR MEMORIES</div>
+
+        <button id="replay-story" class="farewell-button">
+          RELIVE OUR STORY ✦
+        </button>
+
+        <p class="farewell-wish">HAPPY NEW YEAR 2027</p>
+        <p class="final-surprise">
+  Some people become memories.<br>
+  Some memories become forever. ♾️
+</p>
+
+      </div>
+    </section>
+  `;
+
+  document.querySelector('#replay-story').addEventListener('click', () => {
+    showReveal(0);
+  });
+}
+
+// ======================================
+// UNIVERSAL ENTER KEY NAVIGATION
+// ======================================
+
+document.addEventListener('keydown', function (e) {
+
+  if (e.key !== 'Enter' || e.repeat) return;
+
+  // Don't interfere with typing
+  if (e.target.closest(
+    'input, textarea, select, [contenteditable="true"]'
+  )) return;
+
+  // Let focused buttons handle their own Enter key
+  if (e.target.closest('button')) return;
+
+  // Current screen's main navigation button
+  const navigationButtons = [
+    '#enter-btn',
+    '#story-next',
+    '#next-person',
+    '#annual-continue',
+    '#replay-story'
+  ];
+
+  for (const selector of navigationButtons) {
+    const button = document.querySelector(selector);
+
+    if (button && !button.disabled) {
+      e.preventDefault();
+      button.click();
+
+// ======================================
+// GLOBAL WEBSITE EXPERIENCE
+// ======================================
+
+// BACKGROUND MUSIC
+const memoryMusic = new Audio('/audio/memories.mp3');
+memoryMusic.loop = true;
+memoryMusic.volume = 0.35;
+
+const musicButton = document.createElement('button');
+musicButton.id = 'music-toggle';
+musicButton.textContent = '♫ MUSIC ON';
+
+document.body.appendChild(musicButton);
+
+let musicStarted = false;
+
+async function startMemoryMusic() {
+  if (musicStarted) return;
+
+  try {
+    await memoryMusic.play();
+    musicStarted = true;
+    musicButton.textContent = '♫ MUSIC ON';
+  } catch (error) {
+    musicButton.textContent = '♫ MUSIC OFF';
+  }
+}
+
+document.addEventListener('click', startMemoryMusic, { once: true });
+
+musicButton.addEventListener('click', async () => {
+  if (memoryMusic.paused) {
+    try {
+      await memoryMusic.play();
+      musicButton.textContent = '♫ MUSIC ON';
+    } catch (error) {
+      musicButton.textContent = '♫ MUSIC OFF';
+    }
+  } else {
+    memoryMusic.pause();
+    musicButton.textContent = '♫ MUSIC OFF';
+  }
+});
+
+
+// CINEMATIC PAGE TRANSITIONS
+const appRoot = document.querySelector('#app');
+
+
+// FULL-SCREEN PHOTO VIEWER
+appRoot.addEventListener('click', (e) => {
+  const photo = e.target.closest('.annual-photo img');
+  if (!photo) return;
+
+  let viewer = document.querySelector('#memory-lightbox');
+
+  if (!viewer) {
+    viewer = document.createElement('div');
+    viewer.id = 'memory-lightbox';
+
+    viewer.innerHTML = `
+      <button id="close-memory-photo">✕</button>
+      <img id="expanded-memory-photo" alt="Annual Day memory">
+      <p>INFINITE MEMORIES ♾️</p>
+    `;
+
+    document.body.appendChild(viewer);
+
+    viewer.addEventListener('click', () => {
+      viewer.classList.remove('lightbox-visible');
+    });
+  }
+
+  viewer.querySelector('#expanded-memory-photo').src = photo.src;
+  viewer.classList.add('lightbox-visible');
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.querySelector('#memory-lightbox')
+      ?.classList.remove('lightbox-visible');
+  }
+});
+
+
+// GOLDEN CURSOR SPARKLES
+let lastSparkle = 0;
+
+document.addEventListener('mousemove', (e) => {
+  if (Date.now() - lastSparkle < 65) return;
+
+  lastSparkle = Date.now();
+
+  const sparkle = document.createElement('span');
+  sparkle.className = 'gold-cursor-sparkle';
+
+  sparkle.style.left = e.clientX + 'px';
+  sparkle.style.top = e.clientY + 'px';
+
+  document.body.appendChild(sparkle);
+
+  setTimeout(() => sparkle.remove(), 750);
+});
+
+      return;
+    }
+  }
+
+});
+
+
+
