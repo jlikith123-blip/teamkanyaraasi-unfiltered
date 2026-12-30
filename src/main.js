@@ -474,18 +474,39 @@ document.addEventListener('keydown', function (e) {
 // ======================================
 
 // BACKGROUND MUSIC
+
 const memoryMusic = new Audio('/audio/memories.mp3');
 memoryMusic.loop = true;
 memoryMusic.volume = 0.35;
 
 const musicButton = document.createElement('button');
 musicButton.id = 'music-toggle';
-musicButton.textContent = '♫ MUSIC ON';
+musicButton.textContent = '♫ MUSIC OFF';
 
 document.body.appendChild(musicButton);
 
 let musicStarted = false;
 
+async function toggleMemoryMusic() {
+  if (memoryMusic.paused) {
+    try {
+      await memoryMusic.play();
+      musicStarted = true;
+      musicButton.textContent = '♫ MUSIC ON';
+    } catch (error) {
+      console.log('Music playback failed:', error);
+      musicButton.textContent = '♫ MUSIC OFF';
+    }
+  } else {
+    memoryMusic.pause();
+    musicStarted = false;
+    musicButton.textContent = '♫ MUSIC OFF';
+  }
+}
+
+musicButton.addEventListener('click', toggleMemoryMusic);
+
+// Start music after the first genuine user interaction
 async function startMemoryMusic() {
   if (musicStarted) return;
 
@@ -498,21 +519,10 @@ async function startMemoryMusic() {
   }
 }
 
-document.addEventListener('click', startMemoryMusic, { once: true });
-
-musicButton.addEventListener('click', async () => {
-  if (memoryMusic.paused) {
-    try {
-      await memoryMusic.play();
-      musicButton.textContent = '♫ MUSIC ON';
-    } catch (error) {
-      musicButton.textContent = '♫ MUSIC OFF';
-    }
-  } else {
-    memoryMusic.pause();
-    musicButton.textContent = '♫ MUSIC OFF';
-  }
+document.addEventListener('pointerdown', startMemoryMusic, {
+  once: true
 });
+
 
 
 // CINEMATIC PAGE TRANSITIONS
