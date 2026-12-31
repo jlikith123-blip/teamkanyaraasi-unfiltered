@@ -555,9 +555,14 @@ appRoot.addEventListener('click', (e) => {
 
     document.body.appendChild(viewer);
 
-    viewer.addEventListener('click', () => {
-      viewer.classList.remove('lightbox-visible');
-    });
+    viewer.addEventListener('click', (e) => {
+  if (
+    e.target === viewer ||
+    e.target.id === 'close-memory-photo'
+  ) {
+    viewer.classList.remove('lightbox-visible');
+  }
+});
   }
 
   viewer.querySelector('#expanded-memory-photo').src = photo.src;
