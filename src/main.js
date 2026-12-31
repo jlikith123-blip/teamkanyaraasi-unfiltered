@@ -348,6 +348,8 @@ document.getElementById('annual-continue')
 
 
 function showFinale() {
+  const app = document.querySelector('#app');
+
   app.innerHTML = `
     <section class="farewell-screen">
 
@@ -519,13 +521,17 @@ async function startMemoryMusic() {
   }
 }
 
-document.addEventListener('click', startMemoryMusic);
+document.addEventListener('click', (e) => {
+  // Don't automatically restart music when MUSIC OFF is clicked
+  if (e.target.closest('#music-toggle')) return;
+
+  startMemoryMusic();
+});
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') {
     startMemoryMusic();
   }
 });
-
 // CINEMATIC PAGE TRANSITIONS
 const appRoot = document.querySelector('#app');
 
