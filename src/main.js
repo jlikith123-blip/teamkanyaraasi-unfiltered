@@ -606,7 +606,7 @@ const friends = [
     name: "Likithhh",
     title: "THE MYSTERY CHARACTER",
     photo: "/images/friends/person-10.jpg",
-    description: "Well some people are simply part of the story!"
+    description: "                                            "
   }
 ];
 
