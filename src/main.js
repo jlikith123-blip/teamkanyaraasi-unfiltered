@@ -1,4 +1,4 @@
-
+import { supabase } from './supabase'
 import './style.css'
 
 // ======================================
@@ -11,7 +11,237 @@ if (!appRoot) {
   throw new Error('App container #app was not found.');
 }
 
+// ======================================
+// VISITOR NAME
+// ======================================
 
+let visitorName = '';
+
+// ======================================
+// CINEMATIC NAME GATE
+// ======================================
+
+function showNameGate() {
+
+  appRoot.innerHTML = `
+    <main class="name-gate">
+
+      <div class="gate-noise"></div>
+      <div class="gate-orb gate-orb-one"></div>
+      <div class="gate-orb gate-orb-two"></div>
+
+      <div class="gate-stars" id="gate-stars"></div>
+
+      <div class="gate-top">
+        <span>TK ✦</span>
+        <span>THE 2027 EXPERIENCE</span>
+      </div>
+
+      <section class="gate-content">
+
+        <div class="gate-emblem">
+          <div class="emblem-ring"></div>
+          <div class="emblem-inner">✦</div>
+        </div>
+
+        <p class="gate-overline">
+          BEFORE THE MEMORIES BEGIN
+        </p>
+
+        <h1 class="gate-title">
+          Every story<br>
+          <span>starts with a name.</span>
+        </h1>
+
+        <p class="gate-description">
+          Before you enter our little universe,<br>
+          tell us what we should call you.
+        </p>
+
+        <form id="name-form" class="name-form">
+
+          <label for="visitor-name">
+            YOUR NAME
+          </label>
+
+          <div class="name-input-wrap">
+
+            <span class="input-symbol">✦</span>
+
+            <input
+              id="visitor-name"
+              type="text"
+              placeholder="Enter your name..."
+              autocomplete="given-name"
+              minlength="6"
+              maxlength="30"
+              required
+            >
+
+            <span class="input-check" id="input-check">✧</span>
+
+          </div>
+
+          <div class="name-meta">
+            <span id="name-hint">At least 6 characters required</span>
+            <span id="name-counter">0 / 30</span>
+          </div>
+
+          <p class="name-error" id="name-error" aria-live="polite"></p>
+
+          <button type="submit" class="gate-button" id="gate-button">
+
+            <span>STEP INTO THE EXPERIENCE</span>
+            <span class="gate-arrow">↗</span>
+
+          </button>
+
+        </form>
+
+        <p class="gate-footer">
+          A YEAR OF MEMORIES · A WORLD OF FRIENDSHIP
+        </p>
+
+      </section>
+
+      <div class="gate-bottom">
+        <span>EST. 2026</span>
+        <span>MADE WITH MEMORIES ♡</span>
+      </div>
+
+    </main>
+  `;
+
+  const stars = document.querySelector('#gate-stars');
+
+  // Floating particles
+  for (let i = 0; i < 75; i++) {
+
+    const star = document.createElement('span');
+
+    star.className = 'gate-particle';
+
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+
+    star.style.animationDelay = -Math.random() * 8 + 's';
+    star.style.animationDuration = (4 + Math.random() * 8) + 's';
+
+    stars.appendChild(star);
+
+  }
+
+  const input = document.querySelector('#visitor-name');
+  const counter = document.querySelector('#name-counter');
+  const hint = document.querySelector('#name-hint');
+  const check = document.querySelector('#input-check');
+  const error = document.querySelector('#name-error');
+  const form = document.querySelector('#name-form');
+  const button = document.querySelector('#gate-button');
+
+  // Live validation
+  input.addEventListener('input', () => {
+
+    const value = input.value.trim();
+    const valid = value.length >= 6;
+
+    counter.textContent = value.length + ' / 30';
+
+    input.classList.toggle('name-valid', valid);
+
+    check.textContent = valid ? '✓' : '✧';
+
+    hint.textContent = valid
+      ? 'Your entrance is ready ✦'
+      : 'At least 6 characters required';
+
+    error.textContent = '';
+
+  });
+
+  // Enter or button submission
+  form.addEventListener('submit', async (e) => {
+
+    e.preventDefault();
+
+    const value = input.value.trim();
+
+    if (value.length < 6) {
+
+      error.textContent =
+        'Please enter at least 6 characters.';
+
+      input.focus();
+
+      return;
+
+    }
+
+    if (value.length > 30) {
+
+      error.textContent =
+        'Please keep your name within 30 characters.';
+
+      return;
+
+    }
+
+    visitorName = value;
+
+button.disabled = true;
+
+button.innerHTML = `
+  <span>SAVING YOUR ENTRY...</span>
+  <span>✦</span>
+`;
+
+// Save visitor name and timestamp to Supabase
+const { error: saveError } = await supabase
+  .from('visitor_entries')
+  .insert([
+    {
+      name: visitorName
+    }
+  ]);
+
+if (saveError) {
+  console.error('Visitor tracking error:', saveError);
+
+  error.textContent = 'Unable to save your entry. Please try again.';
+  button.disabled = false;
+  button.innerHTML = `
+    <span>STEP INTO THE EXPERIENCE</span>
+    <span class="gate-arrow">↗</span>
+  `;
+
+  return;
+}
+
+console.log('Visitor entry saved successfully');
+
+button.innerHTML = `
+  <span>PREPARING YOUR EXPERIENCE...</span>
+  <span>✦</span>
+`;
+
+document.querySelector('.name-gate')
+  .classList.add('gate-exit');
+
+setTimeout(() => {
+  showBalloonIntro();
+}, 1100);
+  });
+
+  // Focus after entrance animation
+  setTimeout(() => input.focus(), 1200);
+
+}
+
+// ======================================
+// START WEBSITE
+// ======================================
+
+showNameGate();
 
 // ======================================
 // FULL SCREEN FALLING BALLOON EXPERIENCE
@@ -29,9 +259,9 @@ function showBalloonIntro() {
         <p>ONE LAST CELEBRATION BEFORE WE BEGIN</p>
         <h1>Make a Wish <span>for 2027</span></h1>
         <div class="balloon-divider"></div>
-        <p class="balloon-subtitle">
-          Pop any five balloons to unlock our memories.
-        </p>
+        <p class="balloon-subtitle" id="personal-balloon-message">
+  Pop any five balloons to unlock our memories.
+</p>
       </div>
 
       <div class="balloon-stage" id="balloon-stage"></div>
@@ -55,6 +285,10 @@ function showBalloonIntro() {
   const countDisplay = document.querySelector('#balloon-count');
   const message = document.querySelector('#balloon-message');
   const confetti = document.querySelector('#balloon-confetti');
+  if (visitorName) {
+  document.querySelector('#personal-balloon-message')
+    .textContent = `${visitorName}, pop five balloons to unlock our memories.`;
+}
 
   let popped = 0;
   let completed = false;
@@ -258,10 +492,6 @@ function showWelcome() {
     .addEventListener('click', showStory);
 
 }
-
-// Start with the balloon celebration
-showBalloonIntro();
-
 
 function showStory() {
 
