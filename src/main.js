@@ -11,84 +11,257 @@ if (!appRoot) {
   throw new Error('App container #app was not found.');
 }
 
+
+
 // ======================================
-// WELCOME SCREEN
+// FULL SCREEN FALLING BALLOON EXPERIENCE
 // ======================================
 
-appRoot.innerHTML = `
-  <main class="welcome">
+function showBalloonIntro() {
 
-    <div class="gold-orb"></div>
-    <div class="stars" id="stars"></div>
+  appRoot.innerHTML = `
+    <main class="balloon-screen">
 
-    <nav class="top-nav">
-      <div class="brand">TK<span>✦</span></div>
-      <div class="nav-label">A SPECIAL EDITION · 2027</div>
-    </nav>
+      <div class="balloon-glow"></div>
+      <div class="balloon-stars"></div>
 
-    <section class="hero">
-
-      <div class="eyebrow">
-        <span></span>
-        THE YEAR WE WILL NEVER FORGET
-        <span></span>
+      <div class="balloon-heading">
+        <p>ONE LAST CELEBRATION BEFORE WE BEGIN</p>
+        <h1>Make a Wish <span>for 2027</span></h1>
+        <div class="balloon-divider"></div>
+        <p class="balloon-subtitle">
+          Pop any five balloons to unlock our memories.
+        </p>
       </div>
 
-      <h1>
-        <span class="team-name">@Teamkanyaraasi</span>
-        <span class="team-second">.Unfiltered</span>
-      </h1>
+      <div class="balloon-stage" id="balloon-stage"></div>
 
-      <div class="gold-line"></div>
+      <div class="balloon-bottom">
+        <div class="balloon-progress">
+          <span id="balloon-count">0</span> / 5 POPPED
+        </div>
 
-      <p class="subtitle">
-        Different personalities. Countless memories.
-        <br>
-        One unforgettable journey.
-      </p>
+        <p id="balloon-message">
+          Every pop brings us closer to the memories...
+        </p>
+      </div>
 
-      <div class="year">20<span>27</span></div>
+      <div class="balloon-confetti" id="balloon-confetti"></div>
 
-      <button class="enter-btn" id="enter-btn">
-        <span>ENTER OUR WORLD</span>
-        <span class="arrow">↗</span>
-      </button>
+    </main>
+  `;
 
-      <p class="bottom-note">
-        CREATED WITH MEMORIES · MADE FOR FRIENDS
-      </p>
+  const stage = document.querySelector('#balloon-stage');
+  const countDisplay = document.querySelector('#balloon-count');
+  const message = document.querySelector('#balloon-message');
+  const confetti = document.querySelector('#balloon-confetti');
 
-    </section>
+  let popped = 0;
+  let completed = false;
 
-    <div class="corner corner-left">✦</div>
-    <div class="corner corner-right">✦</div>
+  const colors = [
+    'gold-balloon',
+    'cream-balloon',
+    'rose-balloon'
+  ];
 
-  </main>
-`;
+  const messages = [
+    'One down! Four more to go.',
+    'Looking good! Keep going.',
+    'Three popped! The excitement is building.',
+    'Just one more balloon!',
+    'The memories are waiting for you! ❤️'
+  ];
 
-// ======================================
-// GOLD PARTICLES
-// ======================================
+  // Continuously create falling balloons
+  function createBalloon() {
 
-const stars = document.querySelector('#stars');
+    if (completed) return;
 
-for (let i = 0; i < 45; i++) {
-  const star = document.createElement('span');
+    const balloon = document.createElement('button');
 
-  star.className = 'particle';
-  star.style.left = Math.random() * 100 + '%';
-  star.style.top = Math.random() * 100 + '%';
-  star.style.animationDelay = Math.random() * 5 + 's';
-  star.style.animationDuration = (3 + Math.random() * 5) + 's';
+    balloon.className =
+      'balloon-btn ' +
+      colors[Math.floor(Math.random() * colors.length)];
 
-  stars.appendChild(star);
+    balloon.setAttribute('aria-label', 'Pop a balloon');
+
+    balloon.style.left = Math.random() * 92 + '%';
+
+    balloon.style.animationDuration =
+      (16 + Math.random() * 10) + 's';
+
+    balloon.style.animationDelay =
+      (-Math.random() * 8) + 's';
+
+    
+    balloon.innerHTML = '<span></span>';
+
+    stage.appendChild(balloon);
+
+    balloon.addEventListener('click', () => {
+
+      if (completed || balloon.classList.contains('popped')) return;
+
+      balloon.classList.add('popped');
+      balloon.disabled = true;
+
+      popped++;
+
+      countDisplay.textContent = popped;
+      message.textContent = messages[popped - 1];
+
+      // Pop particles
+      for (let i = 0; i < 14; i++) {
+
+        const particle = document.createElement('span');
+
+        particle.className = 'pop-particle';
+
+        particle.style.left =
+          (balloon.offsetLeft + balloon.offsetWidth / 2) + 'px';
+
+        particle.style.top =
+          (balloon.offsetTop + balloon.offsetHeight / 2) + 'px';
+
+        particle.style.setProperty('--angle', (i * 360 / 14) + 'deg');
+
+        confetti.appendChild(particle);
+
+        setTimeout(() => particle.remove(), 1000);
+
+      }
+
+      balloon.remove();
+
+      if (popped === 5) {
+
+        completed = true;
+
+        stage.querySelectorAll('.balloon-btn').forEach(b => {
+          b.disabled = true;
+        });
+
+        message.textContent = 'Welcome to our world! ✨';
+
+        setTimeout(() => {
+          showWelcome();
+        }, 1500);
+
+      }
+
+    });
+
+  }
+
+  // Fill the screen immediately
+  for (let i = 0; i < 35; i++) {
+    createBalloon();
+  }
+
+  // Keep adding balloons
+  const balloonInterval = setInterval(() => {
+
+    if (completed) {
+      clearInterval(balloonInterval);
+      return;
+    }
+
+    createBalloon();
+
+    // Keep the number of balloons manageable
+    const allBalloons = stage.querySelectorAll('.balloon-btn');
+
+    if (allBalloons.length > 55) {
+      allBalloons[0].remove();
+    }
+
+  }, 350);
+
 }
 
+
 // ======================================
-// STORY INTRODUCTION
+// EXISTING WELCOME SCREEN
 // ======================================
 
-document.querySelector('#enter-btn').addEventListener('click', showStory);
+function showWelcome() {
+
+  appRoot.innerHTML = `
+    <main class="welcome">
+
+      <div class="gold-orb"></div>
+      <div class="stars" id="stars"></div>
+
+      <nav class="top-nav">
+        <div class="brand">TK<span>✦</span></div>
+        <div class="nav-label">A SPECIAL EDITION · 2027</div>
+      </nav>
+
+      <section class="hero">
+
+        <div class="eyebrow">
+          <span></span>
+          THE YEAR WE WILL NEVER FORGET
+          <span></span>
+        </div>
+
+        <h1>
+          <span class="team-name">@Teamkanyaraasi</span>
+          <span class="team-second">.Unfiltered</span>
+        </h1>
+
+        <div class="gold-line"></div>
+
+        <p class="subtitle">
+          Different personalities. Countless memories.
+          <br>
+          One unforgettable journey.
+        </p>
+
+        <div class="year">20<span>27</span></div>
+
+        <button class="enter-btn" id="enter-btn">
+          <span>ENTER OUR WORLD</span>
+          <span class="arrow">↗</span>
+        </button>
+
+        <p class="bottom-note">
+          CREATED WITH MEMORIES · MADE FOR FRIENDS
+        </p>
+
+      </section>
+
+      <div class="corner corner-left">✦</div>
+      <div class="corner corner-right">✦</div>
+
+    </main>
+  `;
+
+  const stars = document.querySelector('#stars');
+
+  for (let i = 0; i < 45; i++) {
+
+    const star = document.createElement('span');
+
+    star.className = 'particle';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 5 + 's';
+    star.style.animationDuration = (3 + Math.random() * 5) + 's';
+
+    stars.appendChild(star);
+
+  }
+
+  document.querySelector('#enter-btn')
+    .addEventListener('click', showStory);
+
+}
+
+// Start with the balloon celebration
+showBalloonIntro();
+
 
 function showStory() {
 
@@ -589,6 +762,23 @@ document.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' || e.repeat) return;
 
   // Don't interfere with typing
+  if (
+    e.target.closest(
+      'input, textarea, select, [contenteditable="true"]'
+    )
+  ) return;
+
+  // Pop the next balloon using Enter
+  const nextBalloon = document.querySelector(
+    '.balloon-btn:not(.popped):not(:disabled)'
+  );
+
+  if (nextBalloon) {
+    e.preventDefault();
+    nextBalloon.click();
+    return;
+  }
+
   if (
     e.target.closest(
       'input, textarea, select, [contenteditable="true"]'
