@@ -506,7 +506,7 @@ async function toggleMemoryMusic() {
 
 musicButton.addEventListener('click', toggleMemoryMusic);
 
-// Start music after the first genuine user interaction
+// Start music after the first user interaction
 async function startMemoryMusic() {
   if (musicStarted) return;
 
@@ -515,15 +515,16 @@ async function startMemoryMusic() {
     musicStarted = true;
     musicButton.textContent = '♫ MUSIC ON';
   } catch (error) {
-    musicButton.textContent = '♫ MUSIC OFF';
+    console.log('Music waiting for permission:', error);
   }
 }
 
-document.addEventListener('pointerdown', startMemoryMusic, {
-  once: true
+document.addEventListener('click', startMemoryMusic);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    startMemoryMusic();
+  }
 });
-
-
 
 // CINEMATIC PAGE TRANSITIONS
 const appRoot = document.querySelector('#app');
