@@ -1,7 +1,21 @@
 
 import './style.css'
 
-document.querySelector('#app').innerHTML = `
+// ======================================
+// APP INITIALIZATION
+// ======================================
+
+const appRoot = document.querySelector('#app');
+
+if (!appRoot) {
+  throw new Error('App container #app was not found.');
+}
+
+// ======================================
+// WELCOME SCREEN
+// ======================================
+
+appRoot.innerHTML = `
   <main class="welcome">
 
     <div class="gold-orb"></div>
@@ -22,7 +36,7 @@ document.querySelector('#app').innerHTML = `
 
       <h1>
         <span class="team-name">@Teamkanyaraasi</span>
-<span class="team-second">.Unfiltered</span>
+        <span class="team-second">.Unfiltered</span>
       </h1>
 
       <div class="gold-line"></div>
@@ -50,35 +64,44 @@ document.querySelector('#app').innerHTML = `
     <div class="corner corner-right">✦</div>
 
   </main>
-`
+`;
 
+// ======================================
 // GOLD PARTICLES
-const stars = document.querySelector('#stars')
+// ======================================
+
+const stars = document.querySelector('#stars');
 
 for (let i = 0; i < 45; i++) {
-  const star = document.createElement('span')
-  star.className = 'particle'
+  const star = document.createElement('span');
 
-  star.style.left = Math.random() * 100 + '%'
-  star.style.top = Math.random() * 100 + '%'
-  star.style.animationDelay = Math.random() * 5 + 's'
-  star.style.animationDuration = (3 + Math.random() * 5) + 's'
+  star.className = 'particle';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.animationDelay = Math.random() * 5 + 's';
+  star.style.animationDuration = (3 + Math.random() * 5) + 's';
 
-  stars.appendChild(star)
+  stars.appendChild(star);
 }
 
-// ENTER BUTTON
+// ======================================
+// STORY INTRODUCTION
+// ======================================
 
-document.querySelector('#enter-btn').addEventListener('click', () => {
+document.querySelector('#enter-btn').addEventListener('click', showStory);
 
-  const app = document.querySelector('#app')
+function showStory() {
 
-  app.innerHTML = `
+  appRoot.innerHTML = `
     <main class="story-screen">
+
       <div class="story-glow"></div>
 
       <div class="story-content">
-        <p class="story-small">@Teamkanyaraasi.Unfiltered</p>
+
+        <p class="story-small">
+          @Teamkanyaraasi.Unfiltered
+        </p>
 
         <h1 id="story-text">
           Every group has a story...
@@ -89,32 +112,33 @@ document.querySelector('#enter-btn').addEventListener('click', () => {
         <button id="story-next" class="enter-btn">
           CONTINUE <span class="arrow">↗</span>
         </button>
+
       </div>
     </main>
-  `
+  `;
 
   const messages = [
     'Every group has a story...',
     'Ours is a little different.',
     'Filled with chaos, laughter and unforgettable memories.',
     'And these are the people behind it.'
-  ]
+  ];
 
-  let current = 0
+  let current = 0;
 
   document.querySelector('#story-next').addEventListener('click', () => {
 
-    current++
+    current++;
 
     if (current < messages.length) {
-      document.querySelector('#story-text').textContent = messages[current]
+      document.querySelector('#story-text').textContent = messages[current];
     } else {
-  showReveal(0)
+      showReveal(0);
+    }
+
+  });
+
 }
-
-  })
-
-})
 
 // ======================================
 // TEAM KANYARAASI - FRIENDS DATA
@@ -181,7 +205,7 @@ const friends = [
     photo: "/images/friends/person-10.jpg",
     description: "Well some people are simply part of the story!"
   }
-]
+];
 
 // ======================================
 // CINEMATIC FRIEND REVEAL
@@ -189,10 +213,11 @@ const friends = [
 
 function showReveal(index) {
 
-  const app = document.querySelector('#app')
-  const friend = friends[index]
+  const friend = friends[index];
 
-  app.innerHTML = `
+  if (!friend) return;
+
+  appRoot.innerHTML = `
     <main class="reveal-screen">
 
       <div class="reveal-glow"></div>
@@ -229,13 +254,17 @@ function showReveal(index) {
         </div>
 
         <div class="reveal-progress">
+
           <span>${String(index + 1).padStart(2, '0')}</span>
+
           <div class="progress-track">
             <div class="progress-fill"
               style="width:${((index + 1) / friends.length) * 100}%">
             </div>
           </div>
+
           <span>${String(friends.length).padStart(2, '0')}</span>
+
         </div>
 
         <div class="reveal-navigation">
@@ -256,104 +285,138 @@ function showReveal(index) {
 
       </div>
     </main>
-  `
+  `;
 
   document.querySelector('#previous-person')
     .addEventListener('click', () => {
-      if (index > 0) showReveal(index - 1)
-    })
+
+      if (index > 0) {
+        showReveal(index - 1);
+      }
+
+    });
 
   document.querySelector('#next-person')
     .addEventListener('click', () => {
+
       if (index < friends.length - 1) {
-        showReveal(index + 1)
+        showReveal(index + 1);
       } else {
         showAnnualDay();
       }
-    })
+
+    });
+
 }
 
 // ======================================
-// FINAL SCREEN - NO GROUP PHOTO NEEDED
+// ANNUAL DAY - INFINITE MEMORIES
 // ======================================
 
-
 function showAnnualDay() {
-  const app = document.querySelector('#app');
+
+  // Generate 27 image paths
   const photos = Array.from({ length: 27 }, (_, i) =>
     `/images/annual-day/annual-${String(i + 1).padStart(2, '0')}.jpeg`
   );
 
-  // Randomize photo order
-  photos.sort(() => Math.random() - 0.5);
+  // Proper random shuffle (Fisher-Yates)
+  for (let i = photos.length - 1; i > 0; i--) {
 
-  app.innerHTML = `
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [photos[i], photos[j]] = [photos[j], photos[i]];
+
+  }
+
+  appRoot.innerHTML = `
     <section class="annual-screen">
 
       <div class="annual-heading">
-        <span class="annual-overline">A COLLECTION OF MOMENTS</span>
-        <h1>Little Moments,<br>
+
+        <span class="annual-overline">
+          A COLLECTION OF MOMENTS
+        </span>
+
+        <h1>
+          Little Moments,<br>
           <span>Infinite Memories.</span>
         </h1>
-        <p>Some days become memories we'll never forget. ❤️</p>
+
+        <p>
+          Some days become memories we'll never forget. ❤️
+        </p>
+
       </div>
 
       <div class="annual-collage">
+
         ${photos.map((photo, i) => `
           <div class="annual-photo photo-${i % 7}">
-            <img src="${photo}" alt="Annual Day memory ${i + 1}"
-              loading="${i < 8 ? 'eager' : 'lazy'}">
+            <img
+              src="${photo}"
+              alt="Annual Day memory ${i + 1}"
+              loading="${i < 8 ? 'eager' : 'lazy'}"
+            >
           </div>
         `).join('')}
+
       </div>
 
       <div class="annual-bottom">
 
-  <div class="memory-counter">
-    <strong id="memory-count">0</strong>
-    <span>FRIENDS · INFINITE MEMORIES ♾️</span>
-  </div>
+        <div class="memory-counter">
+          <strong id="memory-count">0</strong>
+          <span>FRIENDS · INFINITE MEMORIES ♾️</span>
+        </div>
 
-  <p>Every picture holds a story.</p>
+        <p>Every picture holds a story.</p>
+
         <button id="annual-continue">
           ONE LAST THING ✦
         </button>
+
       </div>
 
     </section>
   `;
-// Animated memory counter
-let count = 0;
 
-const counter = document.getElementById('memory-count');
+  // Animated memory counter
+  let count = 0;
 
-const counterTimer = setInterval(() => {
-  count++;
-  counter.textContent = count;
+  const counter = document.querySelector('#memory-count');
 
-  if (count >= friends.length) {
-    clearInterval(counterTimer);
-  }
-}, 120);
-  function continueToFinale() {
-  showFinale();
+  const counterTimer = setInterval(() => {
+
+    count++;
+
+    if (counter) {
+      counter.textContent = count;
+    }
+
+    if (count >= friends.length) {
+      clearInterval(counterTimer);
+    }
+
+  }, 120);
+
+  // Continue to final screen
+  document.querySelector('#annual-continue')
+    .addEventListener('click', showFinale);
+
 }
 
-// Mouse click
-document.getElementById('annual-continue')
-  .addEventListener('click', continueToFinale);
-
-
-};
-
+// ======================================
+// FINAL FAREWELL SCREEN
+// ======================================
 
 function showFinale() {
-  const app = document.querySelector('#app');
 
-  app.innerHTML = `
+  appRoot.innerHTML = `
     <section class="farewell-screen">
 
       <div class="farewell-particles">
+
         ${Array.from({ length: 35 }, (_, i) => `
           <span style="
             left:${(i * 37) % 100}%;
@@ -361,13 +424,16 @@ function showFinale() {
             animation-delay:-${i * 0.7}s;
           "></span>
         `).join('')}
+
       </div>
 
       <div class="farewell-glow"></div>
 
       <div class="farewell-content">
 
-        <p class="farewell-eyebrow">A LITTLE MESSAGE FROM THE HEART</p>
+        <p class="farewell-eyebrow">
+          A LITTLE MESSAGE FROM THE HEART
+        </p>
 
         <div class="farewell-star">✦</div>
 
@@ -413,44 +479,130 @@ function showFinale() {
           <strong>@Teamkanyaraasi.Unfiltered</strong>
         </div>
 
-        <div class="farewell-year">2026 — FOREVER IN OUR MEMORIES</div>
+        <div class="farewell-year">
+          2026 — FOREVER IN OUR MEMORIES
+        </div>
 
         <button id="replay-story" class="farewell-button">
           RELIVE OUR STORY ✦
         </button>
 
-        <p class="farewell-wish">HAPPY NEW YEAR 2027</p>
+        <p class="farewell-wish">
+          HAPPY NEW YEAR 2027
+        </p>
+
         <p class="final-surprise">
-  Some people become memories.<br>
-  Some memories become forever. ♾️
-</p>
+          Some people become memories.<br>
+          Some memories become forever. ♾️
+        </p>
 
       </div>
     </section>
   `;
 
-  document.querySelector('#replay-story').addEventListener('click', () => {
-    showReveal(0);
-  });
+  document.querySelector('#replay-story')
+    .addEventListener('click', showStory);
+
 }
+
+// ======================================
+// BACKGROUND MUSIC
+// ======================================
+
+const memoryMusic = new Audio('/audio/memories.mp3');
+
+memoryMusic.loop = true;
+memoryMusic.volume = 0.35;
+
+let musicStarted = false;
+
+const musicButton = document.createElement('button');
+
+musicButton.id = 'music-toggle';
+musicButton.textContent = '♫ MUSIC OFF';
+
+document.body.appendChild(musicButton);
+
+async function startMemoryMusic() {
+
+  if (musicStarted) return;
+
+  try {
+
+    await memoryMusic.play();
+
+    musicStarted = true;
+    musicButton.textContent = '♫ MUSIC ON';
+
+  } catch (error) {
+
+    musicStarted = false;
+    musicButton.textContent = '♫ MUSIC OFF';
+
+    console.log('Music playback waiting for permission:', error);
+
+  }
+
+}
+
+async function toggleMemoryMusic() {
+
+  if (memoryMusic.paused) {
+
+    await startMemoryMusic();
+
+  } else {
+
+    memoryMusic.pause();
+
+    musicStarted = false;
+
+    musicButton.textContent = '♫ MUSIC OFF';
+
+  }
+
+}
+
+musicButton.addEventListener('click', (e) => {
+
+  e.stopPropagation();
+
+  toggleMemoryMusic();
+
+});
+
+// Start music on the first interaction anywhere else
+document.addEventListener('click', (e) => {
+
+  if (e.target.closest('#music-toggle')) return;
+
+  startMemoryMusic();
+
+});
 
 // ======================================
 // UNIVERSAL ENTER KEY NAVIGATION
 // ======================================
 
-document.addEventListener('keydown', function (e) {
+document.addEventListener('keydown', (e) => {
 
   if (e.key !== 'Enter' || e.repeat) return;
 
   // Don't interfere with typing
-  if (e.target.closest(
-    'input, textarea, select, [contenteditable="true"]'
-  )) return;
+  if (
+    e.target.closest(
+      'input, textarea, select, [contenteditable="true"]'
+    )
+  ) return;
 
-  // Let focused buttons handle their own Enter key
+  // Let focused buttons handle their own Enter
   if (e.target.closest('button')) return;
 
-  // Current screen's main navigation button
+  // Don't navigate while photo viewer is open
+  const viewer = document.querySelector('#memory-lightbox');
+
+  if (viewer?.classList.contains('lightbox-visible')) return;
+
   const navigationButtons = [
     '#enter-btn',
     '#story-next',
@@ -460,123 +612,90 @@ document.addEventListener('keydown', function (e) {
   ];
 
   for (const selector of navigationButtons) {
+
     const button = document.querySelector(selector);
 
     if (button && !button.disabled) {
+
       e.preventDefault();
+
       button.click();
-            return;
+
+      return;
+
     }
+
   }
+
 });
-      
 
 // ======================================
-// GLOBAL WEBSITE EXPERIENCE
-// ======================================
-
-// BACKGROUND MUSIC
-
-const memoryMusic = new Audio('/audio/memories.mp3');
-memoryMusic.loop = true;
-memoryMusic.volume = 0.35;
-
-const musicButton = document.createElement('button');
-musicButton.id = 'music-toggle';
-musicButton.textContent = '♫ MUSIC OFF';
-
-document.body.appendChild(musicButton);
-
-let musicStarted = false;
-
-async function toggleMemoryMusic() {
-  if (memoryMusic.paused) {
-    try {
-      await memoryMusic.play();
-      musicStarted = true;
-      musicButton.textContent = '♫ MUSIC ON';
-    } catch (error) {
-      console.log('Music playback failed:', error);
-      musicButton.textContent = '♫ MUSIC OFF';
-    }
-  } else {
-    memoryMusic.pause();
-    musicStarted = false;
-    musicButton.textContent = '♫ MUSIC OFF';
-  }
-}
-
-musicButton.addEventListener('click', toggleMemoryMusic);
-
-// Start music after the first user interaction
-async function startMemoryMusic() {
-  if (musicStarted) return;
-
-  try {
-    await memoryMusic.play();
-    musicStarted = true;
-    musicButton.textContent = '♫ MUSIC ON';
-  } catch (error) {
-    console.log('Music waiting for permission:', error);
-  }
-}
-
-document.addEventListener('click', (e) => {
-  // Don't automatically restart music when MUSIC OFF is clicked
-  if (e.target.closest('#music-toggle')) return;
-
-  startMemoryMusic();
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') {
-    startMemoryMusic();
-  }
-});
-// CINEMATIC PAGE TRANSITIONS
-const appRoot = document.querySelector('#app');
-
-
 // FULL-SCREEN PHOTO VIEWER
+// ======================================
+
 appRoot.addEventListener('click', (e) => {
+
   const photo = e.target.closest('.annual-photo img');
+
   if (!photo) return;
 
   let viewer = document.querySelector('#memory-lightbox');
 
+  // Create viewer only once
   if (!viewer) {
+
     viewer = document.createElement('div');
+
     viewer.id = 'memory-lightbox';
 
     viewer.innerHTML = `
-      <button id="close-memory-photo">✕</button>
-      <img id="expanded-memory-photo" alt="Annual Day memory">
+      <button id="close-memory-photo" aria-label="Close photo">
+        ✕
+      </button>
+
+      <img
+        id="expanded-memory-photo"
+        alt="Annual Day memory"
+      >
+
       <p>INFINITE MEMORIES ♾️</p>
     `;
 
     document.body.appendChild(viewer);
 
-    viewer.addEventListener('click', (e) => {
-  if (
-    e.target === viewer ||
-    e.target.id === 'close-memory-photo'
-  ) {
-    viewer.classList.remove('lightbox-visible');
-  }
-});
+    // Close only when clicking outside the image or close button
+    viewer.addEventListener('click', (event) => {
+
+      if (
+        event.target === viewer ||
+        event.target.closest('#close-memory-photo')
+      ) {
+
+        viewer.classList.remove('lightbox-visible');
+
+      }
+
+    });
+
   }
 
   viewer.querySelector('#expanded-memory-photo').src = photo.src;
+
   viewer.classList.add('lightbox-visible');
+
 });
 
+// Escape key closes photo viewer
 document.addEventListener('keydown', (e) => {
+
   if (e.key === 'Escape') {
+
     document.querySelector('#memory-lightbox')
       ?.classList.remove('lightbox-visible');
+
   }
+
 });
-
-
 
 // ======================================
 // GOLDEN MAGIC CURSOR + TOUCH SPARKLES
@@ -585,11 +704,13 @@ document.addEventListener('keydown', (e) => {
 let lastSparkle = 0;
 
 function createMagicSparkle(x, y) {
+
   if (Date.now() - lastSparkle < 45) return;
 
   lastSparkle = Date.now();
 
   const sparkle = document.createElement('span');
+
   sparkle.className = 'gold-cursor-sparkle';
 
   sparkle.style.left = x + 'px';
@@ -597,29 +718,45 @@ function createMagicSparkle(x, y) {
 
   document.body.appendChild(sparkle);
 
-  setTimeout(() => sparkle.remove(), 750);
+  setTimeout(() => {
+
+    sparkle.remove();
+
+  }, 750);
+
 }
 
 // Desktop mouse movement
 document.addEventListener('mousemove', (e) => {
+
   createMagicSparkle(e.clientX, e.clientY);
+
 });
 
 // Mobile touch movement
 document.addEventListener('touchmove', (e) => {
+
   const touch = e.touches[0];
+
   if (!touch) return;
 
   createMagicSparkle(touch.clientX, touch.clientY);
+
 }, { passive: true });
 
 // Mobile touch start
 document.addEventListener('touchstart', (e) => {
+
   const touch = e.touches[0];
+
   if (!touch) return;
 
   createMagicSparkle(touch.clientX, touch.clientY);
+
 }, { passive: true });
 
+// ======================================
+// WEBSITE INITIALIZATION COMPLETE
+// ======================================
 
-
+console.log('✦ Team Kanyaraasi website initialized successfully.');
