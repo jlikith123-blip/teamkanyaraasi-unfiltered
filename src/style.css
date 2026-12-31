@@ -1434,7 +1434,6 @@ body {
   animation-name: balloonFall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
-  filter: drop-shadow(0 12px 15px #0007);
 }
 
 .balloon-btn span {
@@ -1488,28 +1487,11 @@ body {
 
 @keyframes balloonFall {
   from {
-    top: -250px;
-    margin-left: 0;
+    transform: translate3d(0, 0, 0);
   }
   to {
-    top: 110vh;
-    margin-left: 45px;
+    transform: translate3d(45px, calc(110svh + 250px), 0);
   }
-}
-
-.balloon-btn:hover span {
-  filter: brightness(1.2);
-  transform: scale(1.08);
-}
-
-.balloon-btn.popped {
-  animation: balloonBurst .3s ease-out forwards !important;
-  pointer-events: none;
-}
-
-.balloon-btn.popped span {
-  opacity: 0;
-  transform: scale(1.8);
 }
 
 @keyframes balloonBurst {
@@ -2120,5 +2102,40 @@ body {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+  }
+}
+/* =================================
+   MOBILE BALLOON PERFORMANCE FIX
+================================= */
+
+@media (max-width: 600px) {
+
+  .balloon-btn {
+    filter: none !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .balloon-btn span {
+    box-shadow:
+      inset -8px -8px 12px #0003,
+      inset 7px 7px 12px #ffffff35;
+  }
+
+  .balloon-btn span::before {
+    filter: none;
+    opacity: .7;
+  }
+
+  .balloon-stars {
+    animation: none;
+  }
+
+  .balloon-glow {
+    width: 350px;
+    height: 350px;
+  }
+
+  .pop-particle {
+    box-shadow: none;
   }
 }
