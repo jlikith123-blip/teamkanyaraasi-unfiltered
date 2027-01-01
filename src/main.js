@@ -196,12 +196,24 @@ button.innerHTML = `
 `;
 const cleanName = visitorName.trim();
 
+const nameParts = cleanName.split(/\s+/);
+
+const repeatedWord = nameParts.some(
+  (word, index) =>
+    nameParts.findIndex(
+      w => w.toLowerCase() === word.toLowerCase()
+    ) !== index
+);
+
 if (
-  cleanName.length < 6 ||
-  cleanName.length > 30 ||
-  !/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(cleanName)
+  cleanName.length < 5 ||
+  cleanName.length > 40 ||
+  nameParts.length < 2 ||
+  !/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(cleanName) ||
+  /([A-Za-z])\1{3,}/i.test(cleanName) ||
+  repeatedWord
 ) {
-  error.textContent = 'Use English letters only (6–30 characters).';
+  error.textContent = 'Please enter your proper full name (first and last name).';
   return;
 }
 // Save visitor name and timestamp to Supabase
@@ -209,7 +221,7 @@ const { error: saveError } = await supabase
   .from('visitor_entries')
   .insert([
     {
-      name: visitorName
+      name: cleanName
     }
   ]);
 
