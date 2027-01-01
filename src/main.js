@@ -194,7 +194,16 @@ button.innerHTML = `
   <span>SAVING YOUR ENTRY...</span>
   <span>✦</span>
 `;
+const cleanName = visitorName.trim();
 
+if (
+  cleanName.length < 6 ||
+  cleanName.length > 30 ||
+  !/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(cleanName)
+) {
+  error.textContent = 'Use English letters only (6–30 characters).';
+  return;
+}
 // Save visitor name and timestamp to Supabase
 const { error: saveError } = await supabase
   .from('visitor_entries')
