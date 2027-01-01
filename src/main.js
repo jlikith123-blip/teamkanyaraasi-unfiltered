@@ -184,6 +184,20 @@ form.addEventListener('submit', async (e) => {
     repeatedWord
   ) {
 
+    // Record rejected attempt
+    const { error: attemptError } = await supabase
+      .from('visitor_attempts')
+      .insert([
+        {
+          name: cleanName,
+          attempt_status: 'rejected'
+        }
+      ]);
+
+    if (attemptError) {
+      console.error('Failed attempt logging:', attemptError);
+    }
+
     error.textContent =
       'Please enter your proper full name (first and last name).';
 
