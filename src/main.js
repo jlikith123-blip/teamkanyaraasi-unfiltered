@@ -159,99 +159,118 @@ function showNameGate() {
 
   });
 
-  // Enter or button submission
-  form.addEventListener('submit', async (e) => {
+ 
+form.addEventListener('submit', async (e) => {
 
-    e.preventDefault();
+  e.preventDefault();
 
-    const value = input.value.trim();
+  const cleanName = input.value.trim();
+  const nameParts = cleanName.split(/\s+/);
 
-    if (value.length < 6) {
+  const repeatedWord = nameParts.some(
+    (word, index) =>
+      nameParts.findIndex(
+        w => w.toLowerCase() === word.toLowerCase()
+      ) !== index
+  );
 
-      error.textContent =
-        'Please enter at least 6 characters.';
+  // Validate BEFORE loading starts
+  if (
+    cleanName.length < 5 ||
+    cleanName.length > 40 ||
+    nameParts.length < 2 ||
+    !/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(cleanName) ||
+    /([A-Za-z])\1{3,}/i.test(cleanName) ||
+    repeatedWord
+  ) {
 
-      input.focus();
+    error.textContent =
+      'Please enter your proper full name (first and last name).';
 
-      return;
+    input.focus();
+    return;
+  }
 
-    }
+  visitorName = cleanName;
 
-    if (value.length > 30) {
+  // Start loading only after validation
+  button.disabled = true;
 
-      error.textContent =
-        'Please keep your name within 30 characters.';
+  button.innerHTML = `
+    <span>SAVING YOUR ENTRY...</span>
+    <span>✦</span>
+  `;
 
-      return;
+  try {
 
-    }
+    
+let ipAddress = null;
 
-    visitorName = value;
+// Retrieve visitor's public IP address
+try {
+  const response = await fetch(
+    'https://api.ipify.org?format=json'
+  );
 
-button.disabled = true;
+  if (!response.ok) {
+    throw new Error('IP lookup failed');
+  }
 
-button.innerHTML = `
-  <span>SAVING YOUR ENTRY...</span>
-  <span>✦</span>
-`;
-const cleanName = visitorName.trim();
+  const ipData = await response.json();
+  ipAddress = ipData.ip;
 
-const nameParts = cleanName.split(/\s+/);
+  console.log('Visitor IP:', ipAddress);
 
-const repeatedWord = nameParts.some(
-  (word, index) =>
-    nameParts.findIndex(
-      w => w.toLowerCase() === word.toLowerCase()
-    ) !== index
-);
-
-if (
-  cleanName.length < 5 ||
-  cleanName.length > 40 ||
-  nameParts.length < 2 ||
-  !/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(cleanName) ||
-  /([A-Za-z])\1{3,}/i.test(cleanName) ||
-  repeatedWord
-) {
-  error.textContent = 'Please enter your proper full name (first and last name).';
-  return;
+} catch (ipError) {
+  console.warn('Could not retrieve visitor IP:', ipError);
 }
-// Save visitor name and timestamp to Supabase
+
+// Save visitor details to Supabase
 const { error: saveError } = await supabase
   .from('visitor_entries')
   .insert([
     {
-      name: cleanName
+      name: cleanName,
+      ip_address: ipAddress
     }
   ]);
 
-if (saveError) {
-  console.error('Visitor tracking error:', saveError);
+    if (saveError) {
+      throw saveError;
+    }
 
-  error.textContent = 'Unable to save your entry. Please try again.';
-  button.disabled = false;
-  button.innerHTML = `
-    <span>STEP INTO THE EXPERIENCE</span>
-    <span class="gate-arrow">↗</span>
-  `;
+    console.log('Visitor entry saved successfully');
 
-  return;
-}
+    button.innerHTML = `
+      <span>PREPARING YOUR EXPERIENCE...</span>
+      <span>✦</span>
+    `;
 
-console.log('Visitor entry saved successfully');
+    document.querySelector('.name-gate')
+      .classList.add('gate-exit');
 
-button.innerHTML = `
-  <span>PREPARING YOUR EXPERIENCE...</span>
-  <span>✦</span>
-`;
+    setTimeout(() => {
+      showBalloonIntro();
+    }, 1100);
 
-document.querySelector('.name-gate')
-  .classList.add('gate-exit');
+  } catch (saveError) {
 
-setTimeout(() => {
-  showBalloonIntro();
-}, 1100);
-  });
+    console.error('Visitor tracking error:', saveError);
+
+    error.textContent =
+      'Unable to save your entry. Please try again.';
+
+    button.disabled = false;
+
+    button.innerHTML = `
+      <span>STEP INTO THE EXPERIENCE</span>
+      <span class="gate-arrow">↗</span>
+    `;
+
+  }
+
+});
+
 
   // Focus after entrance animation
   setTimeout(() => input.focus(), 1200);
